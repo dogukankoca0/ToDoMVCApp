@@ -1,0 +1,53 @@
+﻿@model List<ToDoMVCApp.Models.TodoItem>
+@{
+    ViewData["Title"] = "Görev Listesi";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">@ViewData["Title"]</h1>
+
+    <form asp-action="Add" method="post" class="input-group mb-3">
+        <input type="text" name="title" class="form-control" placeholder="Yeni görev ekle..." required />
+        <button type="submit" class="btn btn-primary">Ekle</button>
+    </form>
+
+    @if (Model.Any())
+    {
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Görev</th>
+                    <th>Oluşturulma</th>
+                    <th>Durum</th>
+                    <th>Sil</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.CreatedAt.ToShortDateString()</td>
+                        <td>
+                            @if (item.IsCompleted)
+                            {
+                                <span class="badge bg-success">Tamamlandı</span>
+                            }
+                            else
+                            {
+                                <a asp-action="Complete" asp-route-id="@item.Id" class="btn btn-sm btn-success">Tamamla</a>
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Sil</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">Henüz görev yok.</div>
+    }
+</div>
